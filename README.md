@@ -1,27 +1,52 @@
 # Heart Disease Prediction — Cleveland Dataset
 
-Clean, end-to-end machine learning project comparing six classifiers on the **UCI Cleveland Heart Disease** dataset, matching the methodology, metrics, figures, and statistical comparisons in `article.pdf`.
+Clean, end-to-end machine learning project comparing six classifiers on the **UCI Cleveland Heart Disease** dataset, matching the methodology, metrics, figures, and statistical comparisons in `article/article.pdf`.
+
+## Project Structure
+
+```text
+heart-dissise/
+├── notebook/
+│   └── heart-dissise-v1.ipynb
+├── images/
+│   ├── binary_class_distribution.png
+│   ├── pairplot_continuous_features.png
+│   ├── key_attribute_distributions.png
+│   ├── outliers_before_after_iqr_capping.png
+│   ├── model_performance_comparison_validation.png
+│   ├── confusion_matrices_all_models_validation.png
+│   ├── confusion_matrix_validation_logistic_regression.png
+│   ├── roc_curves_comparison_validation.png
+│   ├── precision_recall_curves_validation.png
+│   └── confusion_matrix_test_logistic_regression.png
+├── article/
+│   └── article.pdf
+├── processed.cleveland.data
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
 
 ## Folder Contents
 
-| File | Description |
+| Path | Description |
 | :--- | :--- |
-| `heart-dissise-v1.ipynb` | Clean, executed Jupyter notebook (titles only, no code comments) |
+| `notebook/heart-dissise-v1.ipynb` | Clean, executed Jupyter notebook (titles only, no code comments) |
 | `processed.cleveland.data` | UCI Cleveland Heart Disease dataset (303 patients, 14 columns) |
-| `article.pdf` | Reference research article |
-| `binary_class_distribution.png` | Bar chart of binary target classes (`0` vs `1`) |
-| `pairplot_continuous_features.png` | Pair plot and KDE distributions for `age`, `trestbps`, and `chol` |
-| `key_attribute_distributions.png` | Pie charts of `sex`, `cp`, and `fbs` |
-| `outliers_before_after_iqr_capping.png` | Boxplots before vs. after IQR capping on `X_train` |
-| `model_performance_comparison_validation.png` | Grouped bar chart comparing Accuracy, F1, ROC-AUC, MCC, and PR AUC across all six models |
-| `confusion_matrices_all_models_validation.png` | Validation confusion matrices for all six classifiers |
-| `confusion_matrix_validation_logistic_regression.png` | Validation confusion matrix for Logistic Regression |
-| `roc_curves_comparison_validation.png` | ROC curves comparing all six models on validation |
-| `precision_recall_curves_validation.png` | Precision–Recall curves comparing all six models on validation |
-| `confusion_matrix_test_logistic_regression.png` | Final held-out test confusion matrix for Logistic Regression |
-| `README.md` | Project explanation |
+| `article/article.pdf` | Reference research article |
+| `images/binary_class_distribution.png` | Bar chart of binary target classes (`0` vs `1`) |
+| `images/pairplot_continuous_features.png` | Pair plot and KDE distributions for `age`, `trestbps`, and `chol` |
+| `images/key_attribute_distributions.png` | Pie charts of `sex`, `cp`, and `fbs` |
+| `images/outliers_before_after_iqr_capping.png` | Boxplots before vs. after IQR capping on `X_train` |
+| `images/model_performance_comparison_validation.png` | Grouped bar chart comparing Accuracy, F1, ROC-AUC, MCC, and PR AUC across all six models |
+| `images/confusion_matrices_all_models_validation.png` | Validation confusion matrices for all six classifiers |
+| `images/confusion_matrix_validation_logistic_regression.png` | Validation confusion matrix for Logistic Regression |
+| `images/roc_curves_comparison_validation.png` | ROC curves comparing all six models on validation |
+| `images/precision_recall_curves_validation.png` | Precision–Recall curves comparing all six models on validation |
+| `images/confusion_matrix_test_logistic_regression.png` | Final held-out test confusion matrix for Logistic Regression |
+| `requirements.txt` | Python dependencies |
 
-## Comparisons Included (Matching `article.pdf`)
+## Comparisons Included (Matching `article/article.pdf`)
 
 1. **Exploratory Visuals:** Binary class distribution, continuous feature pair plot, and key attribute pie charts (`sex`, `cp`, `fbs`).
 2. **Preprocessing & Scaling:** Median/mode imputation vs. KNN imputation, `ColumnTransformer` encoding/scaling, and scaling comparison (`None` vs. `MinMaxScaler` vs. `StandardScaler`) for both Accuracy and ROC-AUC.
@@ -36,6 +61,7 @@ Clean, end-to-end machine learning project comparing six classifiers on the **UC
 ## How to Run
 
 ```bash
-pip install numpy pandas matplotlib seaborn scipy scikit-learn xgboost jupyter
+pip install -r requirements.txt
+cd notebook
 jupyter nbconvert --to notebook --execute --inplace heart-dissise-v1.ipynb
 ```
